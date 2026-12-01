@@ -14,15 +14,10 @@ O oZapOnline tem dois tipos de conexão:
 
 **O próprio usuário, no computador onde você roda (o caso comum):** mostre o QR no terminal dele.
 
-1. Gere o link com `create_connection_link` e `valid_hours: 1` (ele só precisa durar a leitura).
-2. Peça para ele abrir **outra aba do terminal** e rodar, com a URL que a ferramenta devolveu:
-
-   ```
-   npx -y ozaponline conectar '<url>'
-   ```
-
-   O QR aparece em tela cheia e se renova sozinho; a tela avisa quando conectar. Precisa do Node 20 ou mais novo. Não rode você mesmo pelo Bash nem sugira o prefixo `!`: o programa precisa de um terminal de verdade, e lá o QR não apareceria.
-3. No celular: WhatsApp › Dispositivos conectados › Conectar dispositivo, e apontar para o QR. Se a câmera não ler, `--codigo 55DDDNUMERO` no mesmo comando troca o QR por um código de 8 letras.
+1. Gere o link com `create_connection_link` e `valid_hours: 1` (ele só precisa durar a leitura, e o comando fica no histórico do terminal).
+2. Se a resposta trouxer `terminal_command`, peça para ele abrir **outra aba do terminal** e rodar esse comando exatamente como veio (algo como `npx -y ozaponline@latest conectar '<url>'`). O QR aparece em tela cheia e se renova sozinho; a tela avisa quando conectar. Precisa do Node 20 ou mais novo. Não rode você mesmo pelo Bash nem sugira o prefixo `!`: o programa precisa de um terminal de verdade, e lá o QR não apareceria.
+3. Se `terminal_command` vier `null` (número de uma revendedora, ou fora do app do oZap), entregue a URL para ele abrir no navegador, como no caso de baixo.
+4. No celular: WhatsApp › Dispositivos conectados › Conectar dispositivo, e apontar para o QR. Se a câmera não ler, acrescentar `--codigo 55DDDNUMERO` ao mesmo comando troca o QR por um código de 8 letras.
 
 **Outra pessoa (o cliente de uma agência, por exemplo), ou não há terminal (claude.ai, app do celular):** gere o link com `create_connection_link` e entregue a URL ao usuário, para ele mandar ao dono do número. A pessoa abre no navegador e escaneia o QR de lá.
 
